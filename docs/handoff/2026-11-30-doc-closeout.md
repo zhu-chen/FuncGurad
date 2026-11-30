@@ -89,7 +89,8 @@
 git diff --check
 ```
 
-再全仓检索 `[A-Za-z]:\` 形式的盘符路径，确认只剩 `.agents/PROGRESS.md:103` 一处（见 3.2）。
+再全仓检索 `[A-Za-z]:\` 形式的盘符路径：正文文件均已清理，仅 `.agents/PROGRESS.md:103` 一处
+待 p8 合入后处理（见 3.2）。本文档 6.2 引用旧写法时一律用 `<盘符>` 占位，不再抄写真实路径。
 
 ## 6. 需要队友后续完成（可直接照做）
 
@@ -127,10 +128,10 @@ git diff --check
 - **改哪里**：
   - `.agents/TODO.md` 第 19、28、48 行（分别属于第 0、1、3 节）。p8 合入后这三节整体消失，
     通常无需再改；**若 p8 不合入**，逐行删掉括号内容，认领人写实际姓名。
-  - `.agents/PROGRESS.md` 第 103 行，原文：
+  - `.agents/PROGRESS.md` 第 103 行，旧写法（本机盘符路径，此处用占位符代替）：
 
 ```
-- 结果副本在 `cache/runs/full-eval/`（不入库），完整产物在 `D:\FuncGuardCache\eval\`。
+- 结果副本在 `cache/runs/full-eval/`（不入库），完整产物在 `<盘符>\FuncGuardCache\eval\`。
 ```
 
   改为：
