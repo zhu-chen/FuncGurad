@@ -12,7 +12,7 @@
 | 项 | 值 |
 |---|---|
 | 触发 | `push`（所有分支）、`pull_request` |
-| 运行环境 | `ubuntu-latest`，`timeout-minutes: 10` |
+| 运行环境 | `ubuntu-22.04`，`timeout-minutes: 10` |
 | Python | 3.9（`actions/setup-python@v5`，`cache: pip`） |
 | 依赖 | `requirements.txt` + `requirements-dev.txt` |
 | 步骤 1 | 安装依赖（先升级 pip） |
@@ -25,6 +25,10 @@
 - 空白检查只覆盖本分支相对 `main` 的改动。直接向 `main` 推送时范围为空，视为通过；这是有意为之，
   避免在主干上重扫全仓历史。
 - `permissions: contents: read`，CI 不需要写权限。
+- 固定 `ubuntu-22.04` 而非 `ubuntu-latest`：`ubuntu-latest` 已解析到 Ubuntu 26.04，
+  `actions/setup-python` 没有该镜像的 Python 3.9 预编译版本，首次运行在“Set up Python 3.9”
+  这一步直接失败（报错原文：`The version '3.9' with architecture 'x64' was not found for Ubuntu 26.04.`）。
+  固定 22.04 后同一份工作流全绿。
 
 ## 2. 没覆盖什么
 
@@ -98,7 +102,7 @@ CI 的 runner 默认没有 `PYTHONPATH`，因此不受影响；这一条只影�
 
 ## 7. 已知风险与后续
 
-- CI 在 `ubuntu-latest` 上跑，本地复验在 Windows 3.9.13 上跑。逐项核过平台相关用例（见第 2 节末），
+- CI 在 `ubuntu-22.04` 上跑，本地复验在 Windows 3.9.13 上跑。逐项核过平台相关用例（见第 2 节末），
   但首次运行仍是这台机器之外的第一次执行；若变红，按第 4 节定位，不要靠删除用例变绿。
 - 未在 README 加 CI 徽章，也未把本文件登记进 `docs/handoff/README.md`：这两处正被
   `feat/p8-manual-input`、`feat/retrieval-first-flow`、`docs/task-4-repository-layout` 修改，
