@@ -35,8 +35,8 @@ python -m backend.server --open
 
 ### 0.3 环境坑（本机实测）
 
-1. **Python 版本**：要求 3.9+。本机默认 `python` 是 3.11.2，但没有 FastAPI/uvicorn；
-   带依赖的是 `D:\anaconda\python.exe`（3.9.13）。**审计/建索引/自测**用哪个解释器都行，
+1. **Python 版本**：要求 3.9+。当时本机默认 `python` 是 3.11.2，但没有 FastAPI/uvicorn；
+   带依赖的是另一个 Python 3.9.13 解释器（安装位置因人而异，按自己的路径填写）。**审计/建索引/自测**用哪个解释器都行，
    **起服务**要用装好依赖的那个。
 2. **PYTHONPATH 污染**：如果全局 `PYTHONPATH` 指向别的项目，venv 里会出现“包装了却
    import 到别处”的假成功。先 `python -c "import sys; print(sys.path)"` 确认；必要时用

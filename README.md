@@ -134,8 +134,8 @@ python scripts/run_full_eval.py
 python scripts/run_full_eval.py --dataset cache\dataset\test.jsonl
 # 产物目录默认 cache\full-eval，可用环境变量或 --cache 覆盖
 $env:FUNCGUARD_FULL_EVAL_CACHE = "cache\full-eval"
-# 本次全量运行使用 D 盘缓存，并开启合成函数文本快照兜底
-python scripts/run_full_eval.py --cache D:\FuncGuardCache --synthetic-fallback
+# 本次全量运行把缓存放在仓库外的大容量目录，并开启合成函数文本快照兜底
+python scripts/run_full_eval.py --cache <仓库外缓存目录> --synthetic-fallback
 ```
 
 - 默认缓存目录是仓库内相对路径 `cache/full-eval`；快照、元数据与运行产物写在 `<cache>/` 下，评测结果写在 `<cache>/eval/`。不要把大仓库快照放到系统盘。
@@ -145,7 +145,7 @@ python scripts/run_full_eval.py --cache D:\FuncGuardCache --synthetic-fallback
 - `--synthetic-fallback`：commit 不可达或 GitHub 限流时，用数据集函数文本生成合成快照继续评测，并在状态中标记 `synthetic_snapshot`。
 - 结束后自动运行 `bench.score` 与官方 `dataset/evaluation.py`，产物在 `<cache>/eval/`：
   `full-result.jsonl`、`eval-report.json`、`official-evaluation.txt`、`summary.json`、`run.log`。
-  本次运行产物在 `D:\FuncGuardCache\eval\`，仓库内副本在 `cache/runs/full-eval/`。
+  本次运行产物在所用缓存目录的 `eval/` 下，仓库内副本在 `cache/runs/full-eval/`。
 - 进度查看：`python scripts/eval_progress.py --cache cache\full-eval`（加 `--follow` 每 10 秒刷新）。
 - 课程提交文件名为 `result.jsonl`。全量运行后核对 `full-result.jsonl` 覆盖全部 300 个 idx、每行只含 `idx` 和整数 `prediction`（0 或 1），并确认 `eval-report.json` 中 `pairs_evaluated` 为 150，再按课程文件名提交副本。
 - **当前状态：已完成**：300 条预测全部生成，150 对全部评分；P-C 55 / P-V 67 / P-B 20 / P-R 8，等级 A。参数与注意事项见 [P7 全量评测](docs/handoff/2026-11-24-p7-full-eval.md) 与 [P7 真实模型说明](docs/handoff/2026-11-24-p7-real-model-eval.md)。
@@ -159,7 +159,7 @@ python scripts/run_full_eval.py --cache D:\FuncGuardCache --synthetic-fallback
 
 - 300 条预测全部生成，官方 `dataset/evaluation.py` 与 `bench.score` 结果一致，跳过组数 0。
 - 真实快照 194 条；合成快照 106 条，主要来自 TensorFlow（65）、mruby（12）、linux（8）等因 GitHub 429/commit 不可达的仓库。
-- 结果副本：`cache/runs/full-eval/`（`cache/` 不入库）；完整产物在 `D:\FuncGuardCache\eval\`。
+- 结果副本：`cache/runs/full-eval/`（`cache/` 不入库）；完整产物在本次所用仓库外缓存目录的 `eval/` 下。
 - 详见 [P7 交接文档](docs/handoff/2026-11-24-p7-full-eval.md)。
 
 ## 知识库检索
