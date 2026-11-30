@@ -184,22 +184,33 @@ python -m knowledge.audit_leakage --cards --threshold 0.5
 
 ## 目录说明
 
-| 目录 / 文件 | 用途 |
+按要找的工作查下表。清单覆盖 Git 跟踪的 14 个顶层目录和 9 个根文件。
+
+| 位置 | 用途 |
 |---|---|
-| `bench/` | 测试集加载、`result.jsonl` 生成、P-C/P-V/P-B/P-R 评分 |
-| `repo_service/` | commit URL 解析、原生 git 快照、函数定位、批量准备 |
-| `repo_tools/` | Agent 只读工具：`find_files` / `grep_content` / `read_file` / `search_knowledge` |
-| `backend/` | Agent 循环、provider、运行编排、CLI |
-| `backend/api/` | FastAPI 接口与后台任务编排 |
-| `backend/server.py` | 一条命令启动 HTTP 服务 |
-| `web/` | Vue3 单页（源码 + 免构建的 `dist`） |
-| `shared/contracts/` | 六个 JSON Schema |
-| `knowledge/` | 知识库脚本：泄漏审计 |
-| `rag/` | 知识卡片、BM25 索引、检索接口与自测 |
-| `docs/handoff/` | 各里程碑交接文档 |
-| `scripts/` | 运维/评测脚本：`run_full_eval.py` 全量评测驱动 |
-| `.env.example` | 模型与代理配置模板；复制为 `.env.local` 后生效 |
-| `cache/` | 本地缓存与运行产物，不入库 |
+| `.agents/` | 团队协作约定、任务清单与进展记录 |
+| `.claude/` | 配置提交与 PR 的署名选项 |
+| `backend/` | Agent 循环、证据门控、模型 provider、运行编排、CLI 与服务入口。`backend/api/` 提供 FastAPI 接口，`backend/server.py` 启动 HTTP 服务 |
+| `bench/` | 测试集读取与配对校验、合法 `result.jsonl` 生成、P-C/P-V/P-B/P-R 评分 |
+| `docs/` | 课程要求对照、知识泄漏审计、中期汇报材料与 `docs/handoff/` 交接文档 |
+| `knowledge/` | 知识库与测试集泄漏审计脚本 |
+| `rag/` | 知识卡片构建、纯 Python BM25 索引、检索接口与自测 |
+| `ref/` | 课程题目与课件 |
+| `repo_service/` | commit URL 解析、原生 git 快照导出、函数定位、批量准备与集中路径配置 |
+| `repo_tools/` | Agent 四个只读工具的实现、schema、注册与分发。工具为 `find_files` / `grep_content` / `read_file` / `search_knowledge`，`backend/agent/` 调用它们 |
+| `scripts/` | 全量评测断点续跑驱动与进度查看脚本。批量评测入口是 `scripts/run_full_eval.py` |
+| `shared/` | 六个跨模块 JSON Schema，位于 `shared/contracts/` |
+| `tests/` | 评分、数据集、路径守卫、Agent 门控、产物契约、RAG 与 API 的离线测试 |
+| `web/` | Vue3 源码、Vite 配置、依赖清单与已入库的 `web/dist` 静态发布产物 |
+| `AGENTS.md` | 仓库根协作与课程约束 |
+| `README.md` | 项目单页说明、运行方式与本目录清单 |
+| `requirements.txt` / `requirements-dev.txt` | 运行依赖与测试依赖 |
+| `.env.example` | 模型、Agent 与代理配置模板；真实值放 `.env.local` |
+| `.gitignore` / `pytest.ini` | 本地数据与缓存忽略规则；pytest 收集范围 |
+| `result.jsonl` | 已入库的课程评测提交文件，300 行，每行仅 `idx` 与整数 `prediction` |
+| `FuncGurad_中期汇报.pptx` | 课程中期汇报演示稿 |
+
+`ref/` 保存课程题目与课件。`dataset/` 保存本地解压的课程数据（测试集与历史知识库），不入库。`cache/` 是默认缓存目录，可用 `FUNCGUARD_CACHE_DIR` 覆盖。快照默认使用该目录下的子目录。全量评测缓存可用 `FUNCGUARD_FULL_EVAL_CACHE` 覆盖。`result.jsonl` 与 `web/dist/` 是已入库产物。
 
 ## 交接文档
 
